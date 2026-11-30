@@ -1,0 +1,440 @@
+{
+    "id":  "nl.kefje00.4heat",
+    "version":  "3.0.8",
+    "compatibility":  "\u003e=5.0.0",
+    "sdk":  3,
+    "platforms":  [
+                      "local"
+                  ],
+    "name":  {
+                 "en":  "4HEAT Pellet Stove",
+                 "nl":  "4HEAT Pelletkachel"
+             },
+    "description":  {
+                        "en":  "Local TCP control and monitoring for pellet stoves equipped with 4HEAT, 4HEAT Lite, PinKEY or WiKEY modules.",
+                        "nl":  "Lokale TCP-besturing en uitlezing voor pelletkachels met een 4HEAT, 4HEAT Lite, PinKEY of WiKEY module."
+                    },
+    "category":  [
+                     "climate"
+                 ],
+    "tags":  {
+                 "en":  [
+                            "4heat",
+                            "pinkey",
+                            "wikey",
+                            "ferlux",
+                            "pellet stove",
+                            "heater",
+                            "tiemme"
+                        ],
+                 "nl":  [
+                            "4heat",
+                            "pinkey",
+                            "wikey",
+                            "ferlux",
+                            "pelletkachel",
+                            "verwarming",
+                            "tiemme"
+                        ]
+             },
+    "images":  {
+                   "small":  "/assets/images/small.png",
+                   "large":  "/assets/images/large.png",
+                   "xlarge":  "/assets/images/xlarge.png"
+               },
+    "author":  {
+                   "name":  "Kefje00",
+                   "email":  "service4heat@outlook.com"
+               },
+    "support":  "mailto:service4heat@outlook.com",
+    "brandColor":  "#E65100",
+    "capabilities":  {
+                         "stove_power":  {
+                                             "type":  "enum",
+                                             "title":  {
+                                                           "en":  "Power level",
+                                                           "nl":  "Vermogen"
+                                                       },
+                                             "getable":  true,
+                                             "setable":  true,
+                                             "uiComponent":  "picker",
+                                             "values":  [
+                                                            {
+                                                                "id":  "auto",
+                                                                "title":  {
+                                                                              "en":  "Automatic",
+                                                                              "nl":  "Automatisch"
+                                                                          }
+                                                            },
+                                                            {
+                                                                "id":  "1",
+                                                                "title":  {
+                                                                              "en":  "P1",
+                                                                              "nl":  "P1"
+                                                                          }
+                                                            },
+                                                            {
+                                                                "id":  "2",
+                                                                "title":  {
+                                                                              "en":  "P2",
+                                                                              "nl":  "P2"
+                                                                          }
+                                                            },
+                                                            {
+                                                                "id":  "3",
+                                                                "title":  {
+                                                                              "en":  "P3",
+                                                                              "nl":  "P3"
+                                                                          }
+                                                            },
+                                                            {
+                                                                "id":  "4",
+                                                                "title":  {
+                                                                              "en":  "P4",
+                                                                              "nl":  "P4"
+                                                                          }
+                                                            },
+                                                            {
+                                                                "id":  "5",
+                                                                "title":  {
+                                                                              "en":  "P5",
+                                                                              "nl":  "P5"
+                                                                          }
+                                                            }
+                                                        ]
+                                         },
+                         "stove_state":  {
+                                             "type":  "string",
+                                             "title":  {
+                                                           "en":  "Status",
+                                                           "nl":  "Status"
+                                                       },
+                                             "icon":  "/assets/flame.svg",
+                                             "getable":  true,
+                                             "setable":  false,
+                                             "uiComponent":  "sensor"
+                                         },
+                         "stove_power_sensor":  {
+                                                    "type":  "string",
+                                                    "title":  {
+                                                                  "en":  "Power level",
+                                                                  "nl":  "Vermogensstand"
+                                                              },
+                                                    "icon":  "/assets/flame.svg",
+                                                    "getable":  true,
+                                                    "setable":  false,
+                                                    "uiComponent":  "sensor"
+                                                },
+                         "stove_error":  {
+                                             "type":  "string",
+                                             "title":  {
+                                                           "en":  "Error status",
+                                                           "nl":  "Foutmelding"
+                                                       },
+                                             "icon":  "/assets/alert.svg",
+                                             "getable":  true,
+                                             "setable":  false,
+                                             "uiComponent":  "sensor"
+                                         }
+                     },
+    "flow":  {
+                 "triggers":  [
+                                  {
+                                      "id":  "stove_error_triggered",
+                                      "title":  {
+                                                    "en":  "A stove error occurred",
+                                                    "nl":  "Er treedt een kachelstoring op"
+                                                },
+                                      "tokens":  [
+                                                     {
+                                                         "name":  "error_code",
+                                                         "type":  "string",
+                                                         "title":  {
+                                                                       "en":  "Error code",
+                                                                       "nl":  "Foutcode"
+                                                                   },
+                                                         "example":  "E04"
+                                                     }
+                                                 ],
+                                      "args":  [
+                                                   {
+                                                       "type":  "device",
+                                                       "name":  "device",
+                                                       "filter":  "driver_id=pelletstove"
+                                                   }
+                                               ]
+                                  }
+                              ],
+                 "conditions":  [
+                                    {
+                                        "id":  "has_stove_error",
+                                        "title":  {
+                                                      "en":  "The stove !{{has|does not have}} an error",
+                                                      "nl":  "De kachel !{{heeft|heeft geen}} storing"
+                                                  },
+                                        "args":  [
+                                                     {
+                                                         "type":  "device",
+                                                         "name":  "device",
+                                                         "filter":  "driver_id=pelletstove"
+                                                     }
+                                                 ]
+                                    }
+                                ],
+                 "actions":  [
+                                 {
+                                     "id":  "set_stove_power",
+                                     "title":  {
+                                                   "en":  "Set power level",
+                                                   "nl":  "Stel vermogen in"
+                                               },
+                                     "titleFormatted":  {
+                                                            "en":  "Set power level to [[power]]",
+                                                            "nl":  "Stel vermogen in op [[power]]"
+                                                        },
+                                     "args":  [
+                                                  {
+                                                      "type":  "device",
+                                                      "name":  "device",
+                                                      "filter":  "driver_id=pelletstove"
+                                                  },
+                                                  {
+                                                      "type":  "dropdown",
+                                                      "name":  "power",
+                                                      "title":  {
+                                                                    "en":  "Power level",
+                                                                    "nl":  "Vermogen"
+                                                                },
+                                                      "values":  [
+                                                                     {
+                                                                         "id":  "auto",
+                                                                         "label":  {
+                                                                                       "en":  "Automatic",
+                                                                                       "nl":  "Automatisch"
+                                                                                   }
+                                                                     },
+                                                                     {
+                                                                         "id":  "1",
+                                                                         "label":  {
+                                                                                       "en":  "P1",
+                                                                                       "nl":  "P1"
+                                                                                   }
+                                                                     },
+                                                                     {
+                                                                         "id":  "2",
+                                                                         "label":  {
+                                                                                       "en":  "P2",
+                                                                                       "nl":  "P2"
+                                                                                   }
+                                                                     },
+                                                                     {
+                                                                         "id":  "3",
+                                                                         "label":  {
+                                                                                       "en":  "P3",
+                                                                                       "nl":  "P3"
+                                                                                   }
+                                                                     },
+                                                                     {
+                                                                         "id":  "4",
+                                                                         "label":  {
+                                                                                       "en":  "P4",
+                                                                                       "nl":  "P4"
+                                                                                   }
+                                                                     },
+                                                                     {
+                                                                         "id":  "5",
+                                                                         "label":  {
+                                                                                       "en":  "P5",
+                                                                                       "nl":  "P5"
+                                                                                   }
+                                                                     }
+                                                                 ]
+                                                  }
+                                              ]
+                                 }
+                             ]
+             },
+    "drivers":  [
+                    {
+                        "id":  "pelletstove",
+                        "name":  {
+                                     "en":  "4HEAT / PinKEY Pellet Stove",
+                                     "nl":  "4HEAT / PinKEY Pelletkachel"
+                                 },
+                        "class":  "heater",
+                        "capabilities":  [
+                                             "onoff",
+                                             "target_temperature",
+                                             "measure_temperature",
+                                             "measure_temperature.room",
+                                             "measure_temperature.setpoint",
+                                             "measure_temperature.exhaust",
+                                             "stove_power",
+                                             "stove_state",
+                                             "stove_power_sensor",
+                                             "stove_error"
+                                         ],
+                        "capabilitiesOptions":  {
+                                                    "target_temperature":  {
+                                                                               "min":  7,
+                                                                               "max":  40,
+                                                                               "step":  1
+                                                                           },
+                                                    "measure_temperature.room":  {
+                                                                                     "title":  {
+                                                                                                   "en":  "Room temperature",
+                                                                                                   "nl":  "Kamertemperatuur"
+                                                                                               }
+                                                                                 },
+                                                    "measure_temperature.setpoint":  {
+                                                                                         "title":  {
+                                                                                                       "en":  "Target temperature",
+                                                                                                       "nl":  "Doeltemperatuur"
+                                                                                                   }
+                                                                                     },
+                                                    "measure_temperature.exhaust":  {
+                                                                                        "title":  {
+                                                                                                      "en":  "Exhaust temperature",
+                                                                                                      "nl":  "Rookgastemperatuur"
+                                                                                                  }
+                                                                                    }
+                                                },
+                        "images":  {
+                                       "small":  "/drivers/pelletstove/assets/images/small.png",
+                                       "large":  "/drivers/pelletstove/assets/images/large.png",
+                                       "xlarge":  "/drivers/pelletstove/assets/images/xlarge.png"
+                                   },
+                        "pair":  [
+                                     {
+                                         "id":  "ip_config"
+                                     }
+                                 ],
+                        "settings":  [
+                                         {
+                                             "type":  "group",
+                                             "label":  {
+                                                           "en":  "Network \u0026 Module Settings",
+                                                           "nl":  "Netwerk- \u0026 Module-instellingen"
+                                                       },
+                                             "children":  [
+                                                              {
+                                                                  "id":  "ip_address",
+                                                                  "type":  "text",
+                                                                  "label":  {
+                                                                                "en":  "IP address of 4HEAT / PinKEY module",
+                                                                                "nl":  "IP-adres van 4HEAT / PinKEY module"
+                                                                            },
+                                                                  "value":  "192.168.1.100"
+                                                              },
+                                                              {
+                                                                  "id":  "port",
+                                                                  "type":  "number",
+                                                                  "label":  {
+                                                                                "en":  "TCP Port",
+                                                                                "nl":  "TCP Poort"
+                                                                            },
+                                                                  "value":  80,
+                                                                  "min":  1,
+                                                                  "max":  65535
+                                                              },
+                                                              {
+                                                                  "id":  "poll_interval",
+                                                                  "type":  "number",
+                                                                  "label":  {
+                                                                                "en":  "Polling interval (seconds)",
+                                                                                "nl":  "Uitlees-interval (seconden)"
+                                                                            },
+                                                                  "value":  30,
+                                                                  "min":  10,
+                                                                  "max":  300
+                                                              }
+                                                          ]
+                                         },
+                                         {
+                                             "type":  "group",
+                                             "label":  {
+                                                           "en":  "Stove Profile \u0026 Registers",
+                                                           "nl":  "Kachelprofiel \u0026 Registers"
+                                                       },
+                                             "children":  [
+                                                              {
+                                                                  "id":  "power_levels_count",
+                                                                  "type":  "dropdown",
+                                                                  "label":  {
+                                                                                "en":  "Number of power levels",
+                                                                                "nl":  "Aantal vermogensstanden"
+                                                                            },
+                                                                  "value":  "4",
+                                                                  "values":  [
+                                                                                 {
+                                                                                     "id":  "4",
+                                                                                     "label":  {
+                                                                                                   "en":  "4 levels (P1-P4 + Automatic)",
+                                                                                                   "nl":  "4 standen (P1-P4 + Automatisch)"
+                                                                                               }
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "5",
+                                                                                     "label":  {
+                                                                                                   "en":  "5 levels (P1-P5 + Automatic)",
+                                                                                                   "nl":  "5 standen (P1-P5 + Automatisch)"
+                                                                                               }
+                                                                                 }
+                                                                             ]
+                                                              },
+                                                              {
+                                                                  "id":  "reg_target_temp",
+                                                                  "type":  "text",
+                                                                  "label":  {
+                                                                                "en":  "Target temperature register",
+                                                                                "nl":  "Register doeltemperatuur"
+                                                                            },
+                                                                  "value":  "B21700"
+                                                              },
+                                                              {
+                                                                  "id":  "reg_power_level",
+                                                                  "type":  "text",
+                                                                  "label":  {
+                                                                                "en":  "Power level register",
+                                                                                "nl":  "Register vermogensstand"
+                                                                            },
+                                                                  "value":  "B20816"
+                                                              }
+                                                          ]
+                                         },
+                                         {
+                                             "type":  "group",
+                                             "label":  {
+                                                           "en":  "Diagnostics \u0026 Debugging",
+                                                           "nl":  "Diagnostiek \u0026 Debugging"
+                                                       },
+                                             "children":  [
+                                                              {
+                                                                  "id":  "debug_enabled",
+                                                                  "type":  "checkbox",
+                                                                  "label":  {
+                                                                                "en":  "Enable verbose debug logging (for Diagnostic Reports)",
+                                                                                "nl":  "Uitgebreide debug-logging inschakelen (voor diagnostisch rapport)"
+                                                                            },
+                                                                  "value":  false
+                                                              },
+                                                              {
+                                                                  "id":  "last_raw_registers",
+                                                                  "type":  "label",
+                                                                  "label":  {
+                                                                                "en":  "Last raw register dump",
+                                                                                "nl":  "Laatste ruwe register-uitlezing"
+                                                                            },
+                                                                  "value":  "Nog geen uitlezing"
+                                                              }
+                                                          ]
+                                         }
+                                     ]
+                    }
+                ],
+    "homeyCommunityTopicId":  162929,
+    "source":  "https://github.com/Vullings/nl.kefje00.4heat",
+    "bugs":  {
+                 "url":  "https://github.com/Vullings/nl.kefje00.4heat/issues"
+             }
+}

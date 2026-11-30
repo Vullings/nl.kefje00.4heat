@@ -1,0 +1,17 @@
+{
+    "3.0.5":  {
+                  "en":  "Added manual IP address and TCP port setup screen with live connection validation during pairing.",
+                  "nl":  "Handmatige invoer van IP-adres en TCP-poort toegevoegd tijdens het koppelen, inclusief directe verbindingscontrole."
+              },
+    "3.0.6":  {
+                  "en":  "Added manual IP address and TCP port setup screen with live connection validation during pairing."
+              },
+    "3.0.7":  {
+                  "nl":  "Leesbare statusmeldingen toegevoegd voor Eco / Temperatuur bereikt (status 11), Stand-by Eco-stop (status 12) en Herstart / Wachtstand (status 13).",
+                  "en":  "Added human-readable status labels for Eco / Target reached (status 11), Eco-stop standby (status 12), and Restart standby (status 13)."
+              },
+    "3.0.8":  {
+                  "nl":  "Koppeling met het Homey Community Forum en GitHub broncode/issue-tracker toegevoegd.",
+                  "en":  "Added Homey Community forum link and GitHub source/issue tracker metadata."
+              }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+      margin: 0;
+      color: #222;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+    p.desc {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 18px;
+    }
+    .field {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background-color: #E65100;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #status {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="title">4HEAT / PinKEY verbinden</h2>
+  <p class="desc" id="desc">Voer het lokale IP-adres van je 4HEAT-, 4HEAT Lite-, PinKEY- of WiKEY-module in.</p>
+
+  <div class="field">
+    <label for="ip" id="lbl-ip">IP-adres</label>
+    <input type="text" id="ip" placeholder="bijv. 192.168.3.40" autocomplete="off" />
+  </div>
+
+  <div class="field">
+    <label for="port" id="lbl-port">TCP Poort</label>
+    <input type="number" id="port" value="80" min="1" max="65535" />
+  </div>
+
+  <div class="field">
+    <label for="name" id="lbl-name">Apparaatnaam</label>
+    <input type="text" id="name" value="4HEAT Pelletkachel" />
+  </div>
+
+  <button id="connectBtn">Verbinden &amp; toevoegen</button>
+  <div id="status"></div>
+
+  <script type="text/javascript">
+    Homey.ready();
+
+    const ipInput = document.getElementById('ip');
+    const portInput = document.getElementById('port');
+    const nameInput = document.getElementById('name');
+    const connectBtn = document.getElementById('connectBtn');
+    const statusEl = document.getElementById('status');
+
+    // Zet teksten om naar Engels als Homey op Engels staat
+    Homey.getOptions(function (err, options) {
+      const lang = (navigator.language || 'en').toLowerCase();
+      if (!lang.startsWith('nl')) {
+        document.getElementById('title').textContent = 'Connect 4HEAT / PinKEY';
+        document.getElementById('desc').textContent = 'Enter the local IP address of your 4HEAT, 4HEAT Lite, PinKEY, or WiKEY module.';
+        document.getElementById('lbl-ip').textContent = 'IP address';
+        ipInput.placeholder = 'e.g. 192.168.1.100';
+        document.getElementById('lbl-port').textContent = 'TCP Port';
+        document.getElementById('lbl-name').textContent = 'Device name';
+        nameInput.value = '4HEAT Pellet Stove';
+        connectBtn.textContent = 'Connect & add';
+      }
+    });
+
+    connectBtn.addEventListener('click', function () {
+      const ip = ipInput.value.trim();
+      const port = parseInt(portInput.value, 10) || 80;
+      const name = nameInput.value.trim() || '4HEAT Pellet Stove';
+
+      if (!ip) {
+        statusEl.textContent = 'Vul een geldig IP-adres in.';
+        return;
+      }
+
+      connectBtn.disabled = true;
+      statusEl.style.color = '#555';
+      statusEl.textContent = 'Verbinding testen met ' + ip + ':' + port + '...';
+
+      Homey.emit('validate_and_create', { ip: ip, port: port, name: name }, function (err, device) {
+        if (err) {
+          connectBtn.disabled = false;
+          statusEl.style.color = '#d32f2f';
+          statusEl.textContent = err.message || String(err);
+          return;
+        }
+
+        statusEl.style.color = '#2e7d32';
+        statusEl.textContent = 'Verbonden! Apparaat wordt toegevoegd...';
+
+        Homey.createDevice(device, function (createErr) {
+          if (createErr) {
+            connectBtn.disabled = false;
+            statusEl.style.color = '#d32f2f';
+            statusEl.textContent = createErr.message || String(createErr);
+            return;
+          }
+          Homey.done();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
