@@ -95,7 +95,7 @@ class PelletStoveDevice extends Homey.Device {
     });
 
     this.registerCapabilityListener('target_temperature', async (value) => {
-await this.setTargetTemperature(value);
+      await this.setTargetTemperature(value);
       await this.setCapabilityValue('measure_temperature.setpoint', Math.round(value));
     });
 
@@ -353,7 +353,7 @@ await this.setTargetTemperature(value);
       if (targetTemp !== null) {
         if (this.getCapabilityValue('target_temperature') !== targetTemp) {
           await this.setCapabilityValue('target_temperature', targetTemp);
-}
+        }
         if (this.getCapabilityValue('measure_temperature.setpoint') === null || this.getCapabilityValue('measure_temperature.setpoint') !== targetTemp) {
           await this.setCapabilityValue('measure_temperature.setpoint', targetTemp);
         }
@@ -422,10 +422,6 @@ await this.setTargetTemperature(value);
     const cmd = `${regPowerLevel}${padded}`;
     this.log(`Stuur vermogensstand commando (${powerId} -> ${numericLevel}): ${cmd}`);
     await this.sendTcpCommand(['SEC', '1', cmd]);
-  }
-    } catch (err) {
-      this.error('Failed to update target_temp_log:', err.message);
-    }
   }
 }
 

@@ -25,5 +25,9 @@
     "3.0.11":  {
                    "nl":  "Overbodige capability verwijderd en schone werking van v3.0.9 hersteld.",
                    "en":  "Cleaned up unused capability and restored clean baseline behavior from v3.0.9."
+               },
+    "3.0.12":  {
+                   "nl":  "Schone stabiliteit hersteld, weergave van blusstatus verbeterd en voorkomen dat de aan/uit-status weer op Aan springt tijdens het blussen.",
+                   "en":  "Restored clean stability, fixed extinguishing status display, and prevented false on/off state toggling during cooldown."
                }
 }
