@@ -11,9 +11,9 @@ const STATE_MAP_NL = {
   4: 'Stabiliseren',
   5: 'Branden',
   6: 'Eco / Stand-by',
-  7: 'Stand-by',
-  8: 'Reinigen',
-  9: 'Afkoelen',
+  7: 'Blussen',
+  8: 'Blussen',
+  9: 'Blussen',
   10: 'Alarm / Storing',
   11: 'Eco / Temperatuur bereikt',
   12: 'Stand-by (Eco-stop)',
@@ -28,9 +28,9 @@ const STATE_MAP_EN = {
   4: 'Stabilizing',
   5: 'Burning',
   6: 'Eco / Stand-by',
-  7: 'Stand-by',
-  8: 'Cleaning',
-  9: 'Cooling down',
+  7: 'Extinguishing',
+  8: 'Extinguishing',
+  9: 'Extinguishing',
   10: 'Alarm / Error',
   11: 'Eco / Target reached',
   12: 'Stand-by (Eco-stop)',
@@ -44,9 +44,9 @@ const ERROR_MAP_NL = {
   4: 'E04 - Vlam uitgevallen / Pellets op',
   5: 'E05 - Rookgassensor defect',
   6: 'E06 - Kamertemperatuursensor defect',
-  7: 'E07 - Rookgasventilator storing',
-  8: 'E08 - Pelletvijzel storing',
-  9: 'E09 - Onderhoudsinterval bereikt',
+  7: 'Blussen',
+  8: 'Blussen',
+  9: 'Blussen',
   10: 'E10 - Elektronische storing',
 };
 
@@ -57,9 +57,9 @@ const ERROR_MAP_EN = {
   4: 'E04 - Flame lost / Out of pellets',
   5: 'E05 - Exhaust sensor fault',
   6: 'E06 - Room sensor fault',
-  7: 'E07 - Exhaust fan fault',
-  8: 'E08 - Auger motor fault',
-  9: 'E09 - Maintenance interval reached',
+  7: 'Blussen',
+  8: 'Blussen',
+  9: 'Blussen',
   10: 'E10 - Electronic board fault',
 };
 
@@ -304,7 +304,7 @@ class PelletStoveDevice extends Homey.Device {
         const stateText = stateMap[stateCode] || `Status ${stateCode}`;
 
         if (this.getCapabilityValue('onoff') !== isOn) {
-          await this.setCapabilityValue('onoff', isOn);
+          await this.setCapabilityValue('onoff', ![0, 7, 8, 9, 10].includes(Number(isOn -replace '\s*(!==|!=|>|===|==)\s*\d+$','')));
         }
         if (this.getCapabilityValue('stove_state') !== stateText) {
           await this.setCapabilityValue('stove_state', stateText);
