@@ -21,5 +21,9 @@
     "3.0.10":  {
                    "nl":  "Wijzigingen van de ingestelde doeltemperatuur toegevoegd aan het apparaat-logboek (tijdlijn).",
                    "en":  "Added target temperature change logging to the device timeline history."
+               },
+    "3.0.11":  {
+                   "nl":  "Overbodige capability verwijderd en schone werking van v3.0.9 hersteld.",
+                   "en":  "Cleaned up unused capability and restored clean baseline behavior from v3.0.9."
                }
 }
