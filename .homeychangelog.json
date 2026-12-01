@@ -17,5 +17,9 @@
     "3.0.9":  {
                   "nl":  "Opgelost dat de aan/uit-status weer op Aan sprong tijdens het blussen/afkoelen (status 7-9) en statuslabel \u0027Blussen\u0027 toegevoegd aan het apparaatdashboard.",
                   "en":  "Fixed on/off state toggling back on during extinguishing/cooldown (status 7-9) and added \u0027Extinguishing\u0027 status label on the device dashboard."
-              }
+              },
+    "3.0.10":  {
+                   "nl":  "Stabiliteitsverbeteringen en kleine oplossingen.",
+                   "en":  "Stability improvements and minor fixes."
+               }
 }
