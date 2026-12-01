@@ -304,7 +304,7 @@ class PelletStoveDevice extends Homey.Device {
         const stateText = stateMap[stateCode] || `Status ${stateCode}`;
 
         if (this.getCapabilityValue('onoff') !== isOn) {
-          await this.setCapabilityValue('onoff', ![0, 7, 8, 9, 10].includes(Number(isOn -replace '\s*(!==|!=|>|===|==)\s*\d+$','')));
+          await this.setCapabilityValue('onoff', isOn);
         }
         if (this.getCapabilityValue('stove_state') !== stateText) {
           await this.setCapabilityValue('stove_state', stateText);
