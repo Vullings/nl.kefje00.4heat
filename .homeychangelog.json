@@ -19,7 +19,7 @@
                   "en":  "Fixed on/off state toggling back on during extinguishing/cooldown (status 7-9) and added \u0027Extinguishing\u0027 status label on the device dashboard."
               },
     "3.0.10":  {
-                   "nl":  "Stabiliteitsverbeteringen en kleine oplossingen.",
-                   "en":  "Stability improvements and minor fixes."
+                   "nl":  "Wijzigingen van de ingestelde doeltemperatuur toegevoegd aan het apparaat-logboek (tijdlijn).",
+                   "en":  "Added target temperature change logging to the device timeline history."
                }
 }

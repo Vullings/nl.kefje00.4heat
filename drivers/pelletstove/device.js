@@ -92,6 +92,7 @@ class PelletStoveDevice extends Homey.Device {
     });
 
     this.registerCapabilityListener('target_temperature', async (value) => {
+      await this._syncTargetTempLog(value);
       await this.setTargetTemperature(value);
       await this.setCapabilityValue('measure_temperature.setpoint', Math.round(value));
     });
@@ -350,6 +351,7 @@ class PelletStoveDevice extends Homey.Device {
       if (targetTemp !== null) {
         if (this.getCapabilityValue('target_temperature') !== targetTemp) {
           await this.setCapabilityValue('target_temperature', targetTemp);
+      await this._syncTargetTempLog(targetTemp);
         }
         if (this.getCapabilityValue('measure_temperature.setpoint') === null || this.getCapabilityValue('measure_temperature.setpoint') !== targetTemp) {
           await this.setCapabilityValue('measure_temperature.setpoint', targetTemp);
@@ -419,6 +421,22 @@ class PelletStoveDevice extends Homey.Device {
     const cmd = `${regPowerLevel}${padded}`;
     this.log(`Stuur vermogensstand commando (${powerId} -> ${numericLevel}): ${cmd}`);
     await this.sendTcpCommand(['SEC', '1', cmd]);
+  }
+
+  async _syncTargetTempLog(tempValue) {
+    try {
+      const num = Number(tempValue);
+      if (Number.isNaN(num) || num < 7 || num > 40) return;
+      const enumId = (Math.round(num * 2) / 2).toFixed(1);
+      if (!this.hasCapability('target_temp_log')) {
+        await this.addCapability('target_temp_log').catch(() => {});
+      }
+      if (this.hasCapability('target_temp_log') && this.getCapabilityValue('target_temp_log') !== enumId) {
+        await this.setCapabilityValue('target_temp_log', enumId);
+      }
+    } catch (err) {
+      this.error('Failed to update target_temp_log:', err.message);
+    }
   }
 }
 
