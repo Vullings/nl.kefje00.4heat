@@ -29,5 +29,9 @@
     "3.0.12":  {
                    "nl":  "Schone stabiliteit hersteld, weergave van blusstatus verbeterd en voorkomen dat de aan/uit-status weer op Aan springt tijdens het blussen.",
                    "en":  "Restored clean stability, fixed extinguishing status display, and prevented false on/off state toggling during cooldown."
+               },
+    "3.0.13":  {
+                   "nl":  "Opgelost dat de aan/uit-status op Aan bleef staan wanneer de kachel via de 4HEAT-app werd uitgezet tijdens het blussen (status 7-9).",
+                   "en":  "Fixed on/off state remaining on when turning off the stove via the 4HEAT app during extinguishing (status 7-9)."
                }
 }

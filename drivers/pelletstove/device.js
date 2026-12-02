@@ -302,7 +302,7 @@ class PelletStoveDevice extends Homey.Device {
       const nl = this.isDutch();
 
       if (stateCode !== null) {
-        const isOn = stateCode > 0 && stateCode !== 10;
+        const isOn = stateCode > 0 && ![7, 8, 9, 10].includes(Number(stateCode));
         const stateMap = nl ? STATE_MAP_NL : STATE_MAP_EN;
         const stateText = stateMap[stateCode] || `Status ${stateCode}`;
 
