@@ -37,5 +37,9 @@
     "3.0.14":  {
                    "en":  "Added mDNS ManagerDiscovery with manual IP fallback, updated store description, README safety disclaimer, and new app and driver images.",
                    "nl":  "Added mDNS ManagerDiscovery with manual IP fallback, updated store description, README safety disclaimer, and new app and driver images."
+               },
+    "3.0.15":  {
+                   "en":  "Added automatic local network port-80 discovery fallback alongside mDNS ManagerDiscovery so 4HEAT modules without mDNS advertising are detected automatically during pairing.",
+                   "nl":  "Automatische poort-80 netwerkscan toegevoegd naast mDNS ManagerDiscovery zodat 4HEAT-modules zonder mDNS-ondersteuning direct automatisch worden gevonden tijdens het koppelen."
                }
 }

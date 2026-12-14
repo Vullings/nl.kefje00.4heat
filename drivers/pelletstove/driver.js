@@ -2,6 +2,7 @@
 
 const Homey = require('homey');
 const net = require('net');
+const os = require('os');
 
 class FourHeatDriver extends Homey.Driver {
 
@@ -12,7 +13,7 @@ class FourHeatDriver extends Homey.Driver {
   /**
    * Controleert via TCP poort 80 of een IP-adres een 4HEAT / PinKEY module is
    */
-  async probeFourHeatDevice(ip, port = 80, timeoutMs = 2000) {
+  async probeFourHeatDevice(ip, port = 80, timeoutMs = 1500) {
     return new Promise((resolve) => {
       const socket = new net.Socket();
       let responseData = '';
@@ -48,7 +49,57 @@ class FourHeatDriver extends Homey.Driver {
   }
 
   /**
-   * Pairing flow met ManagerDiscovery (primair) + handmatige IP fallback
+   * Bepaalt het lokale /24 subnet van Homey (bijv. 192.168.3)
+   */
+  getLocalSubnetPrefix() {
+    const interfaces = os.networkInterfaces();
+    for (const ifaceList of Object.values(interfaces)) {
+      for (const iface of ifaceList || []) {
+        if (iface.family === 'IPv4' && !iface.internal && iface.address) {
+          const parts = iface.address.split('.');
+          if (parts.length === 4) {
+            return `${parts[0]}.${parts[1]}.${parts[2]}`;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Scant parallel het lokale /24 subnet op 4HEAT modules (poort 80)
+   */
+  async scanSubnetForFourHeat(excludeIps = new Set()) {
+    const prefix = this.getLocalSubnetPrefix();
+    if (!prefix) return [];
+
+    const ipsToScan = [];
+    for (let i = 1; i <= 254; i++) {
+      const ip = `${prefix}.${i}`;
+      if (!excludeIps.has(ip)) ipsToScan.push(ip);
+    }
+
+    const found = [];
+    const batchSize = 32;
+
+    for (let i = 0; i < ipsToScan.length; i += batchSize) {
+      const batch = ipsToScan.slice(i, i + batchSize);
+      const results = await Promise.all(
+        batch.map(async (ip) => {
+          const ok = await this.probeFourHeatDevice(ip, 80, 1200);
+          return ok ? ip : null;
+        })
+      );
+      for (const ip of results) {
+        if (ip) found.push(ip);
+      }
+    }
+
+    return found;
+  }
+
+  /**
+   * Pairing flow: ManagerDiscovery (mDNS) + automatische poort-80 subnet-scan + handmatig IP fallback
    */
   async onPair(session) {
     let manualDevice = null;
@@ -60,13 +111,16 @@ class FourHeatDriver extends Homey.Driver {
         return [dev];
       }
 
+      const devices = [];
+      const seenIps = new Set();
+
+      // 1. Eerst Homey ManagerDiscovery (mDNS) uitlezen
       const discoveryStrategy = this.getDiscoveryStrategy();
       const discoveryResults = discoveryStrategy.getDiscoveryResults();
-      const devices = [];
 
       for (const result of Object.values(discoveryResults)) {
         const ip = result.address;
-        if (!ip) continue;
+        if (!ip || seenIps.has(ip)) continue;
 
         const nameHint = (result.name || result.host || '').toLowerCase();
         const isLikelyName =
@@ -76,24 +130,30 @@ class FourHeatDriver extends Homey.Driver {
           nameHint.includes('tiemme') ||
           nameHint.includes('esp');
 
-        const is4Heat = await this.probeFourHeatDevice(ip, 80, 1500);
+        const is4Heat = await this.probeFourHeatDevice(ip, 80, 1200);
         if (!is4Heat && !isLikelyName) continue;
 
-        const cleanId = result.id || `4heat-${ip.replace(/\./g, '-')}`;
+        seenIps.add(ip);
         devices.push({
           name: result.name ? `4HEAT (${result.name})` : `4HEAT Pellet Stove (${ip})`,
-          data: {
-            id: cleanId,
-          },
-          store: {
-            address: ip,
-            port: 80,
-          },
-          settings: {
-            ip: ip,
-            port: 80,
-          },
+          data: { id: result.id || `4heat-${ip.replace(/\./g, '-')}` },
+          store: { address: ip, port: 80 },
+          settings: { ip, port: 80 },
         });
+      }
+
+      // 2. Fallback: als mDNS geen 4HEAT-module vond, scan het lokale /24 subnet op poort 80
+      if (devices.length === 0) {
+        const scannedIps = await this.scanSubnetForFourHeat(seenIps);
+        for (const ip of scannedIps) {
+          seenIps.add(ip);
+          devices.push({
+            name: `4HEAT Pellet Stove (${ip})`,
+            data: { id: `4heat-${ip.replace(/\./g, '-')}` },
+            store: { address: ip, port: 80 },
+            settings: { ip, port: 80 },
+          });
+        }
       }
 
       return devices;
@@ -117,17 +177,9 @@ class FourHeatDriver extends Homey.Driver {
 
       manualDevice = {
         name: `4HEAT Pellet Stove (${ip})`,
-        data: {
-          id: `4heat-${ip.replace(/\./g, '-')}`,
-        },
-        store: {
-          address: ip,
-          port: port,
-        },
-        settings: {
-          ip: ip,
-          port: port,
-        },
+        data: { id: `4heat-${ip.replace(/\./g, '-')}` },
+        store: { address: ip, port },
+        settings: { ip, port },
       };
 
       return manualDevice;
