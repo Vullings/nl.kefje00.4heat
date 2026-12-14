@@ -1,12 +1,3 @@
-Lokale TCP-besturing en uitlezing voor pelletkachels met een 4HEAT, 4HEAT Lite, PinKEY of WiKEY Wi-Fi-module (TiEmme elettronica).
+Maak van je pelletkachel een slim onderdeel van je huis. Schakel je kachel moeiteloos aan of uit, stel de gewenste kamertemperatuur in en bekijk de actuele werkingsstatus en ruimtetemperatuur direct in Homey. Combineer je kachel met aanwezigheidsdetectie, tijdschema's of temperatuursensoren zodat je altijd thuiskomt in een behaaglijk warme woonkamer zonder onnodig pelletverbruik.
 
-Installatie:
-Voer bij het toevoegen van het apparaat handmatig het lokale IP-adres van je 4HEAT / PinKEY-module en de TCP-poort (standaard: 80) in. De app controleert direct de verbinding voordat het apparaat wordt toegevoegd.
-
-Functies:
-- Handmatige IP-invoer met directe TCP-verbindingscontrole tijdens het koppelen
-- Pelletkachel in- en uitschakelen
-- Uitlezen van kamertemperatuur, doeltemperatuur en rookgastemperatuur
-- Instellen van doeltemperatuur en vermogensstand (Automatisch of P1–P4 / P1–P5)
-- Actuele kachelstatus en foutcodedetectie met Flow-triggers en -voorwaarden
-- Ingebouwde uitgebreide debug-logging voor Homey Diagnostische Rapporten
+Deze app is een onafhankelijk project en is niet gelieerd aan, goedgekeurd door of verbonden met TiEmme elettronica. Omdat deze app het mogelijk maakt om een pelletkachel op afstand in te schakelen, dien je er altijd voor te zorgen dat de kachel goed onderhouden is, vrij staat van brandbare materialen en veilig kan opstarten; de ingebouwde veiligheidssystemen en sensoren van de kachel zelf blijven te allen tijde leidend.

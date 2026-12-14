@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <script type="text/javascript" src="/homey.js" data-origin="pairing"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; margin-bottom: 14px; border: 1px solid #ccc; border-radius: 6px; }
+    button { width: 100%; padding: 12px; font-size: 16px; background: #007aff; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    button:disabled { opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <h2 data-i18n="pair.manual_title">Handmatig IP-adres invoeren</h2>
+  <p data-i18n="pair.manual_desc">Werd je pelletkachel niet automatisch gevonden? Vul hieronder het lokale IP-adres van de 4HEAT-module in.</p>
+  <label for="ip">IP-adres</label>
+  <input id="ip" type="text" placeholder="192.168.178.50" />
+  <button id="connectBtn">Verbinden</button>
+
+  <script>
+    Homey.ready();
+    const btn = document.getElementById('connectBtn');
+    btn.addEventListener('click', () => {
+      const ip = document.getElementById('ip').value.trim();
+      btn.disabled = true;
+      Homey.emit('manual_ip', { ip, port: 80 })
+        .then(() => Homey.showView('list_devices'))
+        .catch((err) => {
+          btn.disabled = false;
+          Homey.alert(err.message || String(err));
+        });
+    });
+  </script>
+</body>
+</html>

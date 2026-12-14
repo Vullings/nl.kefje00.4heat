@@ -3,85 +3,155 @@
 const Homey = require('homey');
 const net = require('net');
 
-class PelletStoveDriver extends Homey.Driver {
+class FourHeatDriver extends Homey.Driver {
+
   async onInit() {
-    this.log('4HEAT / PinKEY driver v3.0.5 klaar (handmatige IP-invoer bij koppelen)');
+    this.log('4HEAT Driver has been initialized');
   }
 
-  testModuleConnection(ip, port = 80, timeoutMs = 4000) {
-    return new Promise((resolve, reject) => {
-      const client = new net.Socket();
-      let data = '';
+  /**
+   * Controleert via TCP poort 80 of een IP-adres een 4HEAT / PinKEY module is
+   */
+  async probeFourHeatDevice(ip, port = 80, timeoutMs = 2000) {
+    return new Promise((resolve) => {
+      const socket = new net.Socket();
+      let responseData = '';
       let settled = false;
 
-      const finish = (err, res) => {
+      const finish = (isValid) => {
         if (settled) return;
         settled = true;
-        client.destroy();
-        if (err) reject(err);
-        else resolve(res);
+        socket.destroy();
+        resolve(isValid);
       };
 
-      client.setTimeout(timeoutMs);
+      socket.setTimeout(timeoutMs);
 
-      client.connect(port, ip, () => {
-        client.write('["SEL","0"]');
+      socket.connect(port, ip, () => {
+        socket.write('["SEL","0"]\r\n');
       });
 
-      client.on('data', (chunk) => {
-        data += chunk.toString('utf8');
-        if (data.includes('J30001') || data.includes('B20') || data.includes('J30') || data.includes(']')) {
-          if (data.includes('[')) {
-            finish(null, data);
-          } else {
-            finish(new Error('Onbekend antwoord ontvangen van dit IP-adres (geen 4HEAT/PinKEY-module).'));
-          }
+      socket.on('data', (chunk) => {
+        responseData += chunk.toString('utf8');
+        if (responseData.includes('J30') || responseData.includes('B20') || responseData.includes('SEL')) {
+          finish(true);
         }
       });
 
-      client.on('timeout', () => {
-        finish(new Error(`Geen reactie (time-out) op ${ip}:${port}. Controleer het IP-adres en of de module online is.`));
-      });
-
-      client.on('error', (err) => {
-        finish(new Error(`Kan geen verbinding maken met ${ip}:${port} (${err.message}).`));
-      });
-
-      client.on('close', () => {
-        if (!settled) {
-          finish(new Error(`Verbinding gesloten door ${ip}:${port} zonder registerdata.`));
-        }
+      socket.on('timeout', () => finish(false));
+      socket.on('error', () => finish(false));
+      socket.on('close', () => {
+        const looksLike4Heat = responseData.includes('J30') || responseData.includes('B20') || responseData.includes('SEL');
+        finish(looksLike4Heat);
       });
     });
   }
 
+  /**
+   * Pairing flow met ManagerDiscovery (primair) + handmatige IP fallback
+   */
   async onPair(session) {
-    session.setHandler('validate_and_create', async (data) => {
-      const ip = (data.ip || '').trim();
-      const port = Number(data.port) || 80;
-      const name = (data.name || `4HEAT Pelletkachel (${ip})`).trim();
+    let manualDevice = null;
 
-      const ipRegex = /^(\d{1,3}\.){3}\d{1,3}$/;
-      if (!ipRegex.test(ip)) {
-        throw new Error('Voer een geldig IPv4-adres in (bijvoorbeeld 192.168.3.40).');
+    session.setHandler('list_devices', async () => {
+      if (manualDevice) {
+        const dev = manualDevice;
+        manualDevice = null;
+        return [dev];
       }
 
-      this.log(`Test verbinding tijdens koppelen op ${ip}:${port}...`);
-      await this.testModuleConnection(ip, port, 4000);
-      this.log(`Verbinding geslaagd op ${ip}:${port}!`);
+      const discoveryStrategy = this.getDiscoveryStrategy();
+      const discoveryResults = discoveryStrategy.getDiscoveryResults();
+      const devices = [];
 
-      return {
-        name,
+      for (const result of Object.values(discoveryResults)) {
+        const ip = result.address;
+        if (!ip) continue;
+
+        const nameHint = (result.name || result.host || '').toLowerCase();
+        const isLikelyName =
+          nameHint.includes('4heat') ||
+          nameHint.includes('pinkey') ||
+          nameHint.includes('wikey') ||
+          nameHint.includes('tiemme') ||
+          nameHint.includes('esp');
+
+        const is4Heat = await this.probeFourHeatDevice(ip, 80, 1500);
+        if (!is4Heat && !isLikelyName) continue;
+
+        const cleanId = result.id || `4heat-${ip.replace(/\./g, '-')}`;
+        devices.push({
+          name: result.name ? `4HEAT (${result.name})` : `4HEAT Pellet Stove (${ip})`,
+          data: {
+            id: cleanId,
+          },
+          store: {
+            address: ip,
+            port: 80,
+          },
+          settings: {
+            ip: ip,
+            port: 80,
+          },
+        });
+      }
+
+      return devices;
+    });
+
+    session.setHandler('manual_ip', async (data) => {
+      const ip = (data && data.ip ? data.ip : '').trim();
+      const port = Number(data && data.port ? data.port : 80);
+
+      if (!ip) {
+        throw new Error(this.homey.__('pair.error_invalid_ip') || 'Voer een geldig IP-adres in.');
+      }
+
+      const reachable = await this.probeFourHeatDevice(ip, port, 3000);
+      if (!reachable) {
+        throw new Error(
+          this.homey.__('pair.error_unreachable') ||
+          `Geen 4HEAT-module gevonden op ${ip}:${port}. Controleer het IP-adres en of de module op hetzelfde Wi-Fi-netwerk zit.`
+        );
+      }
+
+      manualDevice = {
+        name: `4HEAT Pellet Stove (${ip})`,
         data: {
-          id: `4heat_${ip.replace(/\./g, '_')}_${port}`,
+          id: `4heat-${ip.replace(/\./g, '-')}`,
+        },
+        store: {
+          address: ip,
+          port: port,
         },
         settings: {
-          ip_address: ip,
-          port,
+          ip: ip,
+          port: port,
         },
       };
+
+      return manualDevice;
     });
   }
+
+  onRepair(session, device) {
+    session.setHandler('manual_ip', async (data) => {
+      const ip = (data && data.ip ? data.ip : '').trim();
+      const port = Number(data && data.port ? data.port : 80);
+
+      const reachable = await this.probeFourHeatDevice(ip, port, 3000);
+      if (!reachable) {
+        throw new Error(`Geen 4HEAT-module bereikbaar op ${ip}:${port}.`);
+      }
+
+      await device.setStoreValue('address', ip);
+      await device.setStoreValue('port', port);
+      await device.setSettings({ ip, port });
+      await session.done();
+      return true;
+    });
+  }
+
 }
 
-module.exports = PelletStoveDriver;
+module.exports = FourHeatDriver;

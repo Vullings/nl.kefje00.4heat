@@ -1,6 +1,6 @@
 {
     "id":  "nl.kefje00.4heat",
-    "version":  "3.0.13",
+    "version":  "3.0.14",
     "compatibility":  "\u003e=5.0.0",
     "sdk":  3,
     "platforms":  [
@@ -11,8 +11,8 @@
                  "nl":  "4HEAT Pelletkachel"
              },
     "description":  {
-                        "en":  "Local TCP control and monitoring for pellet stoves equipped with 4HEAT, 4HEAT Lite, PinKEY or WiKEY modules.",
-                        "nl":  "Lokale TCP-besturing en uitlezing voor pelletkachels met een 4HEAT, 4HEAT Lite, PinKEY of WiKEY module."
+                        "en":  "Come home to a warm room, ready and waiting.",
+                        "nl":  "Kom thuis in een heerlijk verwarmde kamer, precies op tijd klaar."
                     },
     "category":  [
                      "climate"
@@ -304,11 +304,6 @@
                                        "large":  "/drivers/pelletstove/assets/images/large.png",
                                        "xlarge":  "/drivers/pelletstove/assets/images/xlarge.png"
                                    },
-                        "pair":  [
-                                     {
-                                         "id":  "ip_config"
-                                     }
-                                 ],
                         "settings":  [
                                          {
                                              "type":  "group",
@@ -429,12 +424,45 @@
                                                               }
                                                           ]
                                          }
-                                     ]
+                                     ],
+                        "discovery":  "4heat_mdns",
+                        "pair":  [
+                                     {
+                                         "id":  "list_devices",
+                                         "template":  "list_devices",
+                                         "navigation":  {
+                                                            "next":  "add_devices"
+                                                        },
+                                         "options":  {
+                                                         "singular":  true
+                                                     }
+                                     },
+                                     {
+                                         "id":  "manual_ip",
+                                         "navigation":  {
+                                                            "next":  "list_devices"
+                                                        }
+                                     },
+                                     {
+                                         "id":  "add_devices",
+                                         "template":  "add_devices"
+                                     }
+                                 ]
                     }
                 ],
     "homeyCommunityTopicId":  162929,
     "source":  "https://github.com/Vullings/nl.kefje00.4heat",
     "bugs":  {
                  "url":  "https://github.com/Vullings/nl.kefje00.4heat/issues"
-             }
+             },
+    "discovery":  {
+                      "4heat_mdns":  {
+                                         "type":  "mdns-sd",
+                                         "mdns-sd":  {
+                                                         "name":  "http",
+                                                         "protocol":  "tcp"
+                                                     },
+                                         "id":  "{{name}}"
+                                     }
+                  }
 }
