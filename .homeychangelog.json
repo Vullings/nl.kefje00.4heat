@@ -41,5 +41,9 @@
     "3.0.15":  {
                    "en":  "Added automatic local network port-80 discovery fallback alongside mDNS ManagerDiscovery so 4HEAT modules without mDNS advertising are detected automatically during pairing.",
                    "nl":  "Automatische poort-80 netwerkscan toegevoegd naast mDNS ManagerDiscovery zodat 4HEAT-modules zonder mDNS-ondersteuning direct automatisch worden gevonden tijdens het koppelen."
+               },
+    "3.0.16":  {
+                   "en":  "Fixed automatic IP address assignment into device settings during pairing and improved local network discovery.",
+                   "nl":  "Automatische overdracht van het gevonden IP-adres naar de apparaatinstellingen opgelost en lokale netwerkdetectie verbeterd."
                }
 }

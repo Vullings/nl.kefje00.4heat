@@ -207,7 +207,7 @@ class PelletStoveDevice extends Homey.Device {
 
   sendTcpCommand(payloadArray) {
     const run = () => new Promise((resolve, reject) => {
-      const host = this.getSetting('ip_address') || '192.168.1.100';
+      const host = this.getSetting('ip_address') || (this.getStoreValue('address') || '192.168.1.100');
       const port = this.getSetting('port') || 80;
       const isWrite = payloadArray[0] === 'SEC';
       const client = new net.Socket();

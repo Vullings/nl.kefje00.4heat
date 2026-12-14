@@ -138,7 +138,7 @@ class FourHeatDriver extends Homey.Driver {
           name: result.name ? `4HEAT (${result.name})` : `4HEAT Pellet Stove (${ip})`,
           data: { id: result.id || `4heat-${ip.replace(/\./g, '-')}` },
           store: { address: ip, port: 80 },
-          settings: { ip, port: 80 },
+          settings: { ip: ip, ip_address: ip, host: ip, address: ip, port: 80 },
         });
       }
 
@@ -151,7 +151,7 @@ class FourHeatDriver extends Homey.Driver {
             name: `4HEAT Pellet Stove (${ip})`,
             data: { id: `4heat-${ip.replace(/\./g, '-')}` },
             store: { address: ip, port: 80 },
-            settings: { ip, port: 80 },
+            settings: { ip: ip, ip_address: ip, host: ip, address: ip, port: 80 },
           });
         }
       }
