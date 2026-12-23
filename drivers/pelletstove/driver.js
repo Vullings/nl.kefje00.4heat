@@ -179,7 +179,7 @@ class FourHeatDriver extends Homey.Driver {
         name: `4HEAT Pellet Stove (${ip})`,
         data: { id: `4heat-${ip.replace(/\./g, '-')}` },
         store: { address: ip, port },
-        settings: { ip, port },
+        settings: { ip_address: ip, port },
       };
 
       return manualDevice;

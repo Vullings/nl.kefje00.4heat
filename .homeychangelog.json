@@ -45,5 +45,9 @@
     "3.0.16":  {
                    "en":  "Fixed automatic IP address assignment into device settings during pairing and improved local network discovery.",
                    "nl":  "Automatische overdracht van het gevonden IP-adres naar de apparaatinstellingen opgelost en lokale netwerkdetectie verbeterd."
+               },
+    "3.0.17":  {
+                   "en":  "Added missing /homey.js script to manual_ip.html and ensured manual pairing stores the stove IP under the ip_address setting ID.",
+                   "nl":  "Ontbrekend /homey.js script toegevoegd aan manual_ip.html en handmatige pairing aangepast zodat het IP-adres onder ip_address wordt opgeslagen."
                }
 }
