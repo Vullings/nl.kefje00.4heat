@@ -1,0 +1,16 @@
+{
+    "pair":  {
+                 "error_invalid_ip":  "Veuillez saisir une adresse IP valide.",
+                 "ip_label":  "Adresse IP",
+                 "port_label":  "Port TCP",
+                 "error_unreachable":  "Aucun module 4HEAT trouvé à __ip__:__port__. Vérifiez l\u0027adresse et le réseau Wi-Fi.",
+                 "title":  "Ajouter un poêle à granulés 4HEAT",
+                 "save_button":  "Enregistrer"
+             },
+    "settings":  {
+                     "ip_label":  "Adresse IP du module 4HEAT / PinKEY",
+                     "port_label":  "Port TCP",
+                     "poll_label":  "Intervalle de lecture (secondes)",
+                     "network_group":  "Paramètres réseau et module"
+                 }
+}

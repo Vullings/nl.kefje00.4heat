@@ -1,0 +1,16 @@
+{
+    "pair":  {
+                 "error_invalid_ip":  "Ange en giltig IP-adress.",
+                 "ip_label":  "IP-adress",
+                 "port_label":  "TCP-port",
+                 "error_unreachable":  "Ingen 4HEAT-modul hittades på __ip__:__port__. Kontrollera adressen och Wi-Fi-nätverket.",
+                 "title":  "Lägg till 4HEAT pelletskamin",
+                 "save_button":  "Spara"
+             },
+    "settings":  {
+                     "ip_label":  "IP-adress för 4HEAT / PinKEY-modul",
+                     "port_label":  "TCP-port",
+                     "poll_label":  "Uppdateringsintervall (sekunder)",
+                     "network_group":  "Nätverks- \u0026 modulinställningar"
+                 }
+}

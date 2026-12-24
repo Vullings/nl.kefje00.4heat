@@ -1,0 +1,16 @@
+{
+    "pair":  {
+                 "error_invalid_ip":  "Voer een geldig IP-adres in.",
+                 "ip_label":  "IP-adres",
+                 "port_label":  "TCP Poort",
+                 "error_unreachable":  "Geen 4HEAT-module gevonden op __ip__:__port__. Controleer het IP-adres en of de module op hetzelfde Wi-Fi-netwerk zit.",
+                 "title":  "4HEAT Pelletkachel toevoegen",
+                 "save_button":  "Opslaan"
+             },
+    "settings":  {
+                     "ip_label":  "IP-adres van 4HEAT / PinKEY module",
+                     "port_label":  "TCP Poort",
+                     "poll_label":  "Uitlees-interval (seconden)",
+                     "network_group":  "Netwerk- \u0026 Module-instellingen"
+                 }
+}

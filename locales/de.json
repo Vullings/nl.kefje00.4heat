@@ -1,0 +1,16 @@
+{
+    "pair":  {
+                 "error_invalid_ip":  "Bitte geben Sie eine gültige IP-Adresse ein.",
+                 "ip_label":  "IP-Adresse",
+                 "port_label":  "TCP-Port",
+                 "error_unreachable":  "Kein 4HEAT-Modul unter __ip__:__port__ gefunden. Prüfen Sie die Adresse und das WLAN-Netzwerk.",
+                 "title":  "4HEAT Pelletofen hinzufügen",
+                 "save_button":  "Speichern"
+             },
+    "settings":  {
+                     "ip_label":  "IP-Adresse des 4HEAT / PinKEY-Moduls",
+                     "port_label":  "TCP-Port",
+                     "poll_label":  "Abfrageintervall (Sekunden)",
+                     "network_group":  "Netzwerk- \u0026 Moduleinstellungen"
+                 }
+}

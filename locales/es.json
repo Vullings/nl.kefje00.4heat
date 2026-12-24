@@ -1,0 +1,16 @@
+{
+    "pair":  {
+                 "error_invalid_ip":  "Introduce una dirección IP válida.",
+                 "ip_label":  "Dirección IP",
+                 "port_label":  "Puerto TCP",
+                 "error_unreachable":  "No se encontró ningún módulo 4HEAT en __ip__:__port__. Comprueba la dirección y la red Wi-Fi.",
+                 "title":  "Añadir estufa de pellets 4HEAT",
+                 "save_button":  "Guardar"
+             },
+    "settings":  {
+                     "ip_label":  "Dirección IP del módulo 4HEAT / PinKEY",
+                     "port_label":  "Puerto TCP",
+                     "poll_label":  "Intervalo de lectura (segundos)",
+                     "network_group":  "Configuración de red y módulo"
+                 }
+}

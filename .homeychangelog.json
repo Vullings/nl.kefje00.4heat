@@ -49,5 +49,9 @@
     "3.0.17":  {
                    "en":  "Added missing /homey.js script to manual_ip.html and ensured manual pairing stores the stove IP under the ip_address setting ID.",
                    "nl":  "Ontbrekend /homey.js script toegevoegd aan manual_ip.html en handmatige pairing aangepast zodat het IP-adres onder ip_address wordt opgeslagen."
+               },
+    "3.0.18":  {
+                   "en":  "Added full multi-language support for English, Dutch, German, French, Italian, Spanish, Swedish and Polish.",
+                   "nl":  "Volledige meertalige ondersteuning toegevoegd voor Engels, Nederlands, Duits, Frans, Italiaans, Spaans, Zweeds en Pools."
                }
 }

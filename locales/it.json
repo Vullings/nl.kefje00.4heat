@@ -1,0 +1,16 @@
+{
+    "pair":  {
+                 "error_invalid_ip":  "Inserisci un indirizzo IP valido.",
+                 "ip_label":  "Indirizzo IP",
+                 "port_label":  "Porta TCP",
+                 "error_unreachable":  "Nessun modulo 4HEAT trovato su __ip__:__port__. Controlla l\u0027indirizzo e la rete Wi-Fi.",
+                 "title":  "Aggiungi stufa a pellet 4HEAT",
+                 "save_button":  "Salva"
+             },
+    "settings":  {
+                     "ip_label":  "Indirizzo IP del modulo 4HEAT / PinKEY",
+                     "port_label":  "Porta TCP",
+                     "poll_label":  "Intervallo di aggiornamento (secondi)",
+                     "network_group":  "Impostazioni rete e modulo"
+                 }
+}

@@ -1,6 +1,6 @@
 {
     "id":  "nl.kefje00.4heat",
-    "version":  "3.0.17",
+    "version":  "3.0.18",
     "compatibility":  "\u003e=5.0.0",
     "sdk":  3,
     "platforms":  [
@@ -12,7 +12,13 @@
              },
     "description":  {
                         "en":  "Come home to a warm room, ready and waiting.",
-                        "nl":  "Kom thuis in een heerlijk verwarmde kamer, precies op tijd klaar."
+                        "nl":  "Kom thuis in een warme kamer, helemaal klaar voor je.",
+                        "de":  "Komm nach Hause in ein warmes Zimmer, das schon auf dich wartet.",
+                        "fr":  "Rentrez chez vous dans une pièce chaude, prête à vous accueillir.",
+                        "it":  "Torna a casa in una stanza calda, già pronta ad accoglierti.",
+                        "es":  "Llega a casa a una habitación cálida, lista y esperándote.",
+                        "sv":  "Kom hem till ett varmt rum som redan väntar på dig.",
+                        "pl":  "Wróć do ciepłego pokoju, który już na Ciebie czeka."
                     },
     "category":  [
                      "climate"
@@ -258,8 +264,14 @@
                     {
                         "id":  "pelletstove",
                         "name":  {
-                                     "en":  "4HEAT / PinKEY Pellet Stove",
-                                     "nl":  "4HEAT / PinKEY Pelletkachel"
+                                     "en":  "4HEAT Pellet Stove",
+                                     "nl":  "4HEAT Pelletkachel",
+                                     "de":  "4HEAT Pelletofen",
+                                     "fr":  "Poêle à granulés 4HEAT",
+                                     "it":  "Stufa a pellet 4HEAT",
+                                     "es":  "Estufa de pellets 4HEAT",
+                                     "sv":  "4HEAT Pelletskamin",
+                                     "pl":  "Piec na pellet 4HEAT"
                                  },
                         "class":  "heater",
                         "capabilities":  [
@@ -309,7 +321,13 @@
                                              "type":  "group",
                                              "label":  {
                                                            "en":  "Network \u0026 Module Settings",
-                                                           "nl":  "Netwerk- \u0026 Module-instellingen"
+                                                           "nl":  "Netwerk- \u0026 Module-instellingen",
+                                                           "de":  "Netzwerk- \u0026 Moduleinstellungen",
+                                                           "fr":  "Paramètres réseau et module",
+                                                           "it":  "Impostazioni rete e modulo",
+                                                           "es":  "Configuración de red y módulo",
+                                                           "sv":  "Nätverks- \u0026 modulinställningar",
+                                                           "pl":  "Ustawienia sieci i modułu"
                                                        },
                                              "children":  [
                                                               {
@@ -317,7 +335,13 @@
                                                                   "type":  "text",
                                                                   "label":  {
                                                                                 "en":  "IP address of 4HEAT / PinKEY module",
-                                                                                "nl":  "IP-adres van 4HEAT / PinKEY module"
+                                                                                "nl":  "IP-adres van 4HEAT / PinKEY module",
+                                                                                "de":  "IP-Adresse des 4HEAT / PinKEY-Moduls",
+                                                                                "fr":  "Adresse IP du module 4HEAT / PinKEY",
+                                                                                "it":  "Indirizzo IP del modulo 4HEAT / PinKEY",
+                                                                                "es":  "Dirección IP del módulo 4HEAT / PinKEY",
+                                                                                "sv":  "IP-adress för 4HEAT / PinKEY-modul",
+                                                                                "pl":  "Adres IP modułu 4HEAT / PinKEY"
                                                                             },
                                                                   "value":  "192.168.1.100"
                                                               },
@@ -326,7 +350,13 @@
                                                                   "type":  "number",
                                                                   "label":  {
                                                                                 "en":  "TCP Port",
-                                                                                "nl":  "TCP Poort"
+                                                                                "nl":  "TCP Poort",
+                                                                                "de":  "TCP-Port",
+                                                                                "fr":  "Port TCP",
+                                                                                "it":  "Porta TCP",
+                                                                                "es":  "Puerto TCP",
+                                                                                "sv":  "TCP-port",
+                                                                                "pl":  "Port TCP"
                                                                             },
                                                                   "value":  80,
                                                                   "min":  1,
@@ -337,7 +367,13 @@
                                                                   "type":  "number",
                                                                   "label":  {
                                                                                 "en":  "Polling interval (seconds)",
-                                                                                "nl":  "Uitlees-interval (seconden)"
+                                                                                "nl":  "Uitlees-interval (seconden)",
+                                                                                "de":  "Abfrageintervall (Sekunden)",
+                                                                                "fr":  "Intervalle de lecture (secondes)",
+                                                                                "it":  "Intervallo di aggiornamento (secondi)",
+                                                                                "es":  "Intervalo de lectura (segundos)",
+                                                                                "sv":  "Uppdateringsintervall (sekunder)",
+                                                                                "pl":  "Interwał odczytu (sekundy)"
                                                                             },
                                                                   "value":  30,
                                                                   "min":  10,
@@ -348,8 +384,14 @@
                                          {
                                              "type":  "group",
                                              "label":  {
-                                                           "en":  "Stove Profile \u0026 Registers",
-                                                           "nl":  "Kachelprofiel \u0026 Registers"
+                                                           "en":  "Network \u0026 Module Settings",
+                                                           "nl":  "Netwerk- \u0026 Module-instellingen",
+                                                           "de":  "Netzwerk- \u0026 Moduleinstellungen",
+                                                           "fr":  "Paramètres réseau et module",
+                                                           "it":  "Impostazioni rete e modulo",
+                                                           "es":  "Configuración de red y módulo",
+                                                           "sv":  "Nätverks- \u0026 modulinställningar",
+                                                           "pl":  "Ustawienia sieci i modułu"
                                                        },
                                              "children":  [
                                                               {
@@ -400,8 +442,14 @@
                                          {
                                              "type":  "group",
                                              "label":  {
-                                                           "en":  "Diagnostics \u0026 Debugging",
-                                                           "nl":  "Diagnostiek \u0026 Debugging"
+                                                           "en":  "Network \u0026 Module Settings",
+                                                           "nl":  "Netwerk- \u0026 Module-instellingen",
+                                                           "de":  "Netzwerk- \u0026 Moduleinstellungen",
+                                                           "fr":  "Paramètres réseau et module",
+                                                           "it":  "Impostazioni rete e modulo",
+                                                           "es":  "Configuración de red y módulo",
+                                                           "sv":  "Nätverks- \u0026 modulinställningar",
+                                                           "pl":  "Ustawienia sieci i modułu"
                                                        },
                                              "children":  [
                                                               {

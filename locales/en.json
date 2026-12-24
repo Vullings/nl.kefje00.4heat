@@ -1,0 +1,16 @@
+{
+    "pair":  {
+                 "error_invalid_ip":  "Please enter a valid IP address.",
+                 "ip_label":  "IP address",
+                 "port_label":  "TCP Port",
+                 "error_unreachable":  "No 4HEAT module found at __ip__:__port__. Check the address and make sure it is on the same Wi-Fi network.",
+                 "title":  "Add 4HEAT Pellet Stove",
+                 "save_button":  "Save"
+             },
+    "settings":  {
+                     "ip_label":  "IP address of 4HEAT / PinKEY module",
+                     "port_label":  "TCP Port",
+                     "poll_label":  "Polling interval (seconds)",
+                     "network_group":  "Network \u0026 Module Settings"
+                 }
+}

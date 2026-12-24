@@ -1,0 +1,16 @@
+{
+    "pair":  {
+                 "error_invalid_ip":  "Wprowadź prawidłowy adres IP.",
+                 "ip_label":  "Adres IP",
+                 "port_label":  "Port TCP",
+                 "error_unreachable":  "Nie znaleziono modułu 4HEAT pod adresem __ip__:__port__. Sprawdź adres i sieć Wi-Fi.",
+                 "title":  "Dodaj piec na pellet 4HEAT",
+                 "save_button":  "Zapisz"
+             },
+    "settings":  {
+                     "ip_label":  "Adres IP modułu 4HEAT / PinKEY",
+                     "port_label":  "Port TCP",
+                     "poll_label":  "Interwał odczytu (sekundy)",
+                     "network_group":  "Ustawienia sieci i modułu"
+                 }
+}
